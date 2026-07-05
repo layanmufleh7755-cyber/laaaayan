@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDAIA - Strategic Request Readiness Evaluation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sdaia: {
+                            deep: '#020913', 
+                            navy: '#06101E', 
+                            card: 'rgba(11, 25, 44, 0.7)', 
+                            input: 'rgba(15, 32, 58, 0.85)', 
+                            blue: '#38BDF8', 
+                            cyan: '#00F5FF',
+                            green: '#10B981', 
+                            red: '#F43F5E' 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background-color: #020913;
+            
+            /* ========================================================================= */
+            /*  LINE 35: HERE IS THE BACKGROUND IMAGE - REPLACE 'image_2.png' WITH YOURS */
+            /* ========================================================================= */
+            background-image: url('img.5936.jpg'), radial-gradient(circle at 50% 50%, #0F223D 0%, #020913 100%);
+            
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        
+        .glass-panel {
+            background: rgba(4, 13, 26, 0.8);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Scan Laser Effect */
+        .scan-line {
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #38BDF8, #00F5FF, #38BDF8, transparent);
+            position: absolute;
+            animation: scan 2s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(56, 189, 248, 0.1);
+            border-top-color: #38BDF8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 md:p-12">
+
+    <div class="glass-panel text-white rounded-2xl w-full max-w-xl overflow-hidden relative border-t-4 border-sdaia-blue">
+        
+        <div class="p-10 text-center bg-black/40">
+            <h1 class="font-black text-2xl tracking-widest uppercase text-sdaia-blue mb-1">Strategic Request Readiness Evaluation</h1>
+            <h2 class="font-bold text-sm tracking-wider uppercase text-white mb-2">Saudi Data & AI Authority (SDAIA)</h2>
+            <p class="text-[10px] text-slate-400 font-bold tracking-[0.25em] uppercase">Strategic Planning Department</p>
+        </div>
+
+        <form id="evaluationForm" onsubmit="evaluateReadiness(event)" class="p-10 space-y-7">
+            
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-2.5 uppercase tracking-widest">Authorized Officer Name</label>
+                <input type="text" id="officerName" required placeholder="OFFICER FULL NAME" class="w-full px-5 py-3.5 rounded-lg border border-slate-800/80 bg-sdaia-input text-white text-xs focus:outline-none focus:ring-1 focus:ring-sdaia-blue transition font-medium">
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-2.5 uppercase tracking-widest">Originating Sector / Department</label>
+                <input type="text" id="department" required placeholder="ENTER YOUR SECTOR OR DEPARTMENT NAME" class="w-full px-5 py-3.5 rounded-lg border border-slate-800/80 bg-sdaia-input text-white text-xs focus:outline-none focus:ring-1 focus:ring-sdaia-blue transition font-medium">
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-2.5 uppercase tracking-widest">Request Nature & Classification</label>
+                <select id="requestNature" required class="w-full px-5 py-3.5 rounded-lg border border-slate-800/80 bg-sdaia-input text-white text-xs focus:outline-none focus:ring-1 focus:ring-sdaia-blue transition font-medium">
+                    <option value="" class="bg-sdaia-navy">-- SELECT REQUEST NATURE --</option>
+                    <option value="improvement" class="bg-sdaia-navy">Continuous Improvement (Scope Changes, Employee Performance, Strategic Upgrades)</option>
+                    <option value="operational" class="bg-sdaia-navy">Operational & Routine (Maintenance, Day-to-Day Support, Ticketing)</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-2.5 uppercase tracking-widest">Justification & Expected Outcomes</label>
+                <textarea id="description" rows="4" required placeholder="Describe core strategic outcomes, workforce performance impact, or scope adjustments..." class="w-full px-5 py-3.5 rounded-lg border border-slate-800/80 bg-sdaia-input text-white text-xs focus:outline-none focus:ring-1 focus:ring-sdaia-blue transition font-medium leading-relaxed"></textarea>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit" class="w-full bg-white text-sdaia-deep font-black py-4 rounded-lg text-xs uppercase tracking-widest hover:bg-slate-200 transition duration-300 shadow-xl flex items-center justify-center gap-3">
+                    <span>Evaluate Request Readiness</span>
+                    <i class="fa-solid fa-layer-group"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modals and Scripts remain the same -->
+    <div id="scanOverlay" class="fixed inset-0 bg-black/95 backdrop-blur-2xl z-50 flex items-center justify-center hidden p-4">
+        <div class="glass-panel rounded-2xl max-w-sm w-full p-10 text-center relative overflow-hidden">
+            <div class="scan-line"></div>
+            <div class="spinner"></div>
+            <h3 class="font-black text-white text-lg tracking-widest uppercase mb-2">Evaluating Request</h3>
+            <p class="text-[10px] text-sdaia-blue font-bold tracking-widest uppercase" id="statusText">Analyzing Criteria Integration...</p>
+        </div>
+    </div>
+
+    <div id="rejectionModal" class="fixed inset-0 bg-black/90 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
+        <div class="glass-panel rounded-2xl max-w-sm w-full p-10 text-center space-y-6 border border-sdaia-red/30 shadow-2xl relative">
+            <div class="absolute top-0 right-0 left-0 h-1 bg-sdaia-red"></div>
+            <div class="text-sdaia-red text-5xl"><i class="fa-solid fa-circle-xmark"></i></div>
+            <h3 class="font-black text-white text-xl uppercase tracking-widest">Request Rejected</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                This request has been classified as <strong class="text-sdaia-red">Operational & Routine</strong>. Operational or maintenance tasks do not qualify for strategic review and must be redirected to IT Support & SLA systems.
+            </p>
+            <button onclick="closeModal()" class="w-full border border-slate-800 text-white py-3 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-slate-900 transition">Adjust Input</button>
+        </div>
+    </div>
+
+    <div id="successModal" class="fixed inset-0 bg-black/90 backdrop-blur-xl z-50 flex items-center justify-center hidden p-4">
+        <div class="glass-panel rounded-2xl max-w-md w-full p-10 text-center space-y-6 border border-sdaia-green/30 shadow-2xl relative">
+            <div class="absolute top-0 right-0 left-0 h-1 bg-sdaia-green"></div>
+            <div class="text-sdaia-green text-5xl"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 class="font-black text-white text-xl uppercase tracking-widest">Initial Approval</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                Readiness validated successfully under the <strong class="text-sdaia-green">Continuous Improvement</strong> track. Click below to dispatch the digital dossier for official committee review.
+            </p>
+            
+            <div class="bg-black/40 p-4 rounded-lg border border-slate-800 text-left text-[10px] font-mono space-y-2">
+                <div class="flex justify-between border-b border-slate-800 pb-1.5 uppercase">
+                    <span class="text-slate-500">Routing to:</span>
+                    <span class="text-emerald-400">layanmufleh7755@gmail.com</span>
+                </div>
+                <div class="text-slate-300">
+                    <span class="text-sdaia-blue">Subject:</span> [SDAIA Gate] Approved Request - <span id="lblDept" class="text-white"></span>
+                </div>
+            </div>
+
+            <button onclick="dispatchEmail()" class="w-full bg-sdaia-green text-black font-black py-4 rounded-lg text-xs uppercase tracking-widest hover:opacity-90 transition shadow-lg">
+                <i class="fa-solid fa-paper-plane mr-2"></i> Dispatch Request
+            </button>
+            <button onclick="closeModal()" class="w-full text-slate-500 text-[10px] uppercase font-bold hover:text-white transition">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        let submittedData = {};
+
+        function evaluateReadiness(e) {
+            e.preventDefault();
+            
+            submittedData = {
+                name: document.getElementById('officerName').value,
+                dept: document.getElementById('department').value,
+                nature: document.getElementById('requestNature').value,
+                desc: document.getElementById('description').value
+            };
+
+            document.getElementById('scanOverlay').classList.remove('hidden');
+            
+            setTimeout(() => { document.getElementById('statusText').innerText = "Validating governance criteria..."; }, 1200);
+            
+            setTimeout(() => {
+                document.getElementById('scanOverlay').classList.add('hidden');
+                
+                if (submittedData.nature === 'operational') {
+                    document.getElementById('rejectionModal').classList.remove('hidden');
+                } else {
+                    document.getElementById('lblDept').innerText = submittedData.dept;
+                    document.getElementById('successModal').classList.remove('hidden');
+                }
+            }, 2500);
+        }
+
+        function dispatchEmail() {
+            const email = "layanmufleh7755@gmail.com";
+            const subject = encodeURIComponent("[SDAIA Strategy Gate - Initial Approval] Continuous Improvement Request");
+            const body = encodeURIComponent(
+                "Authorized Officer: " + submittedData.name + "\n" +
+                "Originating Sector/Dept: " + submittedData.dept + "\n" +
+                "Track: Continuous Improvement (Scope/Performance)\n\n" +
+                "Justification & Outcomes:\n" + submittedData.desc + "\n\n" +
+                "Readiness Status: EVALUATED & INITIAL APPROVAL ISSUED"
+            );
+            window.location.href = "mailto:" + email + "?subject=" + subject + "&body=" + body;
+        }
+
+        function closeModal() {
+            document.getElementById('rejectionModal').classList.add('hidden');
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('evaluationForm').reset();
+            document.getElementById('statusText').innerText = "Analyzing Criteria Integration...";
+        }
+    </script>
+</body>
+</html>
